@@ -1,4 +1,6 @@
-﻿namespace AssignmentOop4
+﻿using AssignmentOop3;
+
+namespace AssignmentOop4
 {
     internal class Program
     {
@@ -60,6 +62,136 @@
              */
             #endregion
 
+            #region Part 02 Q8 Main()
+            
+            /// a. Create one StandardShipment.
+            Console.WriteLine("Enter delaits about Standard Shipment");
+            Console.Write("Tracking Code: ");
+            string trackingCode = EnterStringNotNull();
+            Console.Write("Description: ");
+            string description = EnterStringNotNull();
+            Console.Write("Weight: ");
+            decimal weight = EnterNumberDecimal();
+            Console.Write("Delivery Fee: ");
+            decimal deliveryFee = EnterNumberDecimal();
+            Console.Write("City: ");
+            string city = EnterStringNotNullAndNotDigit();
+            Console.Write("Street: ");
+            string street = EnterStringNotNull();
+            Console.Write("Building Number: ");
+            int buildingNumber = EnterNumberIntger();     
+            Shipment standard = new StandardShipment(trackingCode, description, weight, deliveryFee, city,street,buildingNumber);
+            /// b. Create one ExpressShipment.
+            Console.WriteLine("Enter delaits about Express Shipment");
+            Console.Write("Tracking Code: ");
+             trackingCode = EnterStringNotNull();
+            Console.Write("Description: ");
+             description = EnterStringNotNull();
+            Console.Write("Weight: ");
+             weight = EnterNumberDecimal();
+            Console.Write("Delivery Fee: ");
+             deliveryFee = EnterNumberDecimal();
+            Console.Write("City: ");
+             city = EnterStringNotNullAndNotDigit();
+            Console.Write("Street: ");
+             street = EnterStringNotNull();
+            Console.Write("Building Number: ");
+             buildingNumber = EnterNumberIntger();
+            Console.Write("ExtraFee: ");
+            decimal extra=EnterNumberDecimal();
+            Shipment extraShipment = new ExpressShipment(trackingCode, description, weight, 
+                deliveryFee, city, street, buildingNumber, extra);
+            /// c. Create one InternationalShipment.
+            Console.WriteLine("Enter delaits about International Shipmentt");
+            Console.Write("Tracking Code: ");
+            trackingCode = EnterStringNotNull();
+            Console.Write("Description: ");
+            description = EnterStringNotNull();
+            Console.Write("Weight: ");
+            weight = EnterNumberDecimal();
+            Console.Write("Delivery Fee: ");
+            deliveryFee = EnterNumberDecimal();
+            Console.Write("City: ");
+            city = EnterStringNotNullAndNotDigit();
+            Console.Write("Street: ");
+            street = EnterStringNotNull();
+            Console.Write("Building Number: ");
+            buildingNumber = EnterNumberIntger();
+            Console.Write("Destination Country: ");
+            string destCountry=EnterStringNotNull();
+            Console.Write("CustomsFee: ");
+            decimal custFee = EnterNumberDecimal();
+            Shipment international = new InternationalShipment(trackingCode, description, weight,
+                deliveryFee, city, street, buildingNumber, destCountry,custFee);
+            /// d. Add all shipments to the DeliveryCenter
+            DeliveryCenter center = new DeliveryCenter();
+            center.AddShipment(standard);
+            center.AddShipment(extraShipment);
+            center.AddShipment(international);
+            /// e. Print all shipment details.
+            center.PrintAllShipments();
+            /// f. Print the tracking status of every shipment.
+            center.PrintTrackingStatuses();
+            ///g. Print the insurance cost of every shipment.
+            center.PrintCalculateInsurance();
+            ///h. Store the shipment objects in an ITrackable[] array and print their tracking statuses.
+            ITrackable[] iTrackables = {(ITrackable)standard, (ITrackable)extraShipment, (ITrackable)international };
+            foreach (ITrackable shipment in iTrackables)
+            {
+                Console.WriteLine(shipment.GetTrackingStatus());
+            }
+            ///i. Store the shipment objects in an IInsurable[] array and print their insurance values.
+            IInsurable[] iInsurables = { (IInsurable)standard, (IInsurable)extraShipment, (IInsurable)international };
+            foreach (IInsurable shipment in iInsurables)
+            {
+                Console.WriteLine($"shipment Insurance :{shipment.CalculateInsurance()}");
+            }
+            #endregion
+
+        }
+        static string EnterStringNotNull()
+        {
+            bool isempty = true;
+            string code;
+            do
+            {
+                code = Console.ReadLine();
+                isempty = string.IsNullOrWhiteSpace(code);
+            } while (isempty);
+            return code;
+        }
+        static decimal EnterNumberDecimal()
+        {
+            bool isNumber;
+            decimal weight;
+            do
+            {
+                isNumber = decimal.TryParse(Console.ReadLine(), out weight);
+            } while (!isNumber);
+            return weight;
+        }
+        static string EnterStringNotNullAndNotDigit()
+        {
+            bool isempty = true;
+            bool isLatter = true;
+            string city;
+            do
+            {
+                city = Console.ReadLine();
+                isempty = string.IsNullOrWhiteSpace(city);
+                isLatter = city.Any(Char.IsDigit) ? true : false;
+            } while (isempty || isLatter);
+            return city;
+        }
+        static int EnterNumberIntger()
+        {
+            bool isNumber;
+            int weight;
+            do
+            {
+                isNumber = int.TryParse(Console.ReadLine(), out weight);
+            } while (!isNumber);
+            return weight;
         }
     }
 }
